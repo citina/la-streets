@@ -300,12 +300,14 @@ def shell(*, title, desc, path, css, built, crumbs, body, jsonld):
 <script type="application/ld+json">{json.dumps(jsonld, separators=(",", ":"))}</script>
 <!-- Home Screen: LA Street Rules' app name, icon and "Add to Home Screen" button -->
 <link rel="manifest" href="{up}manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="{up}../icons/la-192.png">
-<link rel="apple-touch-icon" href="{up}../icons/la-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="{up}../icons/la-192.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="{up}../icons/la-180.png?v=2">
 <meta name="apple-mobile-web-app-title" content="Street Rules">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d0d0d">
 <script src="{up}../home.js" data-app="LA Street Rules" defer></script>
+<!-- Visit counts: GoatCounter, no cookies; the note at the end of the page says so. It comes after home.js, which sets what it records. -->
+<script data-goatcounter="https://citina.goatcounter.com/count" defer src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -319,6 +321,7 @@ def shell(*, title, desc, path, css, built, crumbs, body, jsonld):
   <div class="note end" id="about">
     <p><b>Not a guide to parking illegally.</b> Past tickets don't predict the next one, so always read the posted signs.</p>
     <p>This page doesn't suggest parking anywhere, or at any time, the rules don't allow. It shows when and where LADOT has written tickets, so the rules on each block and how they're enforced are easier to understand. An officer can come by at any time.</p>
+    <p><b>Visit counts.</b> To count visits, the page tells GoatCounter which page you opened, the site that linked here (or that you opened it from your Home Screen), your screen size and any tap on “Add to Home Screen” (on Android, also whether you then installed it). GoatCounter also sees your browser and system and, from your IP address, your country (and state, in the US). It uses no cookies, and it doesn't save your IP address with the counts, though it holds it for 8 hours after your visit to tell repeat visits apart.</p>
     <p class="about">Made by Citina Liang with Claude Code in less than a week. The page updates itself weekly. All sources are from official public data. <a href="https://www.linkedin.com/in/citina/">LinkedIn</a> · <a href="https://github.com/citina/la-streets">GitHub</a> · <a href="mailto:citina.liang@gmail.com">citina.liang@gmail.com</a></p>
   </div>
 </main>
