@@ -5,7 +5,7 @@ name: weekly update
 # only publishes a few hours later.
 #
 # Two jobs run side by side: `update` commits the USC page's data, and `city` rebuilds
-# LA Street Rules' city-wide data (~16 MB) and publishes it as the city-data release
+# LA Street Parking' city-wide data (~16 MB) and publishes it as the city-data release
 # instead of committing it, so the repo doesn't grow every week. Its raw downloads are kept
 # between runs in the city-downloads release. `deploy` then starts pages.yml, which puts the
 # city-data release into docs/streets/data/.
@@ -132,8 +132,8 @@ jobs:
             gh release upload city-downloads "$RUNNER_TEMP/city-downloads.tar.gz" --clobber
           else
             gh release create city-downloads "$RUNNER_TEMP/city-downloads.tar.gz" --latest=false \
-              --title "LA Street Rules downloads" \
-              --notes "The raw downloads behind LA Street Rules (data/city/), kept between weekly runs so each run only refreshes what's due. Not the page's data; that's the city-data release."
+              --title "LA Street Parking downloads" \
+              --notes "The raw downloads behind LA Street Parking (data/city/), kept between weekly runs so each run only refreshes what's due. Not the page's data; that's the city-data release."
           fi
 
       # analyze_city.py itself stops if a month in the window came back thin
@@ -158,12 +158,12 @@ jobs:
         run: |
           tar -czf streets-data.tar.gz -C docs/streets data
           read -r end total <<<"$(python3 -c "import json; m = json.load(open('docs/streets/data/index.json')); print(m['end'], m['total'])")"
-          notes=$(printf 'Data for LA Street Rules (docs/streets/), rebuilt every week by weekly.yml. Tickets through %s.\n\ntickets: %s\n' "$end" "$total")
+          notes=$(printf 'Data for LA Street Parking (docs/streets/), rebuilt every week by weekly.yml. Tickets through %s.\n\ntickets: %s\n' "$end" "$total")
           if gh release view city-data >/dev/null 2>&1; then
             gh release upload city-data streets-data.tar.gz --clobber
             gh release edit city-data --notes "$notes"
           else
-            gh release create city-data streets-data.tar.gz --title "LA Street Rules data" --notes "$notes" --latest=false
+            gh release create city-data streets-data.tar.gz --title "LA Street Parking data" --notes "$notes" --latest=false
           fi
 
   # A push made with GITHUB_TOKEN doesn't trigger pages.yml, so start it here. It runs even if one

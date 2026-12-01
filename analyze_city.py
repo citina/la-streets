@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Every number LA Street Rules shows: data/city/ -> docs/streets/data/ (not committed).
+"""Every number LA Street Parking shows: data/city/ -> docs/streets/data/ (not committed).
 
 Tickets are matched to the city's street centerlines by address: the street name, direction
 and suffix pick the street, the house number picks the segment whose address range holds it,

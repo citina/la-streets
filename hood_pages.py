@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""LA Street Rules' neighborhood pages and the site's sitemap: docs/streets/neighborhoods/ and docs/sitemap.xml (not committed).
+"""LA Street Parking' neighborhood pages and the site's sitemap: docs/streets/neighborhoods/ and docs/sitemap.xml (not committed).
 
 The map page shows a block at a # link (streets/#3600-S-VERMONT-AVE), and search engines read everything after the #
 as the same page, so no block or neighborhood on the map can be found by a search. This writes a plain page for each
@@ -292,20 +292,20 @@ def shell(*, title, desc, path, css, built, crumbs, body, jsonld):
 <meta name="description" content="{escape(desc)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="LA Street Rules">
+<meta property="og:site_name" content="LA Street Parking">
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:url" content="{url}">
 <!-- Written by hood_pages.py from the weekly data on every deploy; not committed, so edit hood_pages.py instead. -->
 <script type="application/ld+json">{json.dumps(jsonld, separators=(",", ":"))}</script>
-<!-- Home Screen: LA Street Rules' app name, icon and "Add to Home Screen" button -->
+<!-- Home Screen: LA Street Parking' app name, icon and "Add to Home Screen" button -->
 <link rel="manifest" href="{up}manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="{up}../icons/la-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="{up}../icons/la-180.png?v=2">
-<meta name="apple-mobile-web-app-title" content="Street Rules">
+<meta name="apple-mobile-web-app-title" content="LA Parking">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d0d0d">
-<script src="{up}../home.js" data-app="LA Street Rules" defer></script>
+<script src="{up}../home.js" data-app="LA Street Parking" defer></script>
 <!-- Visit counts: GoatCounter, no cookies; the note at the end of the page says so. It comes after home.js, which sets what it records. -->
 <script data-goatcounter="https://citina.goatcounter.com/count" defer src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -315,7 +315,7 @@ def shell(*, title, desc, path, css, built, crumbs, body, jsonld):
 {css}</style>
 
 <main>
-  <nav class="mast" aria-label="Sister sites"><span><a class="site" href="https://citina.github.io/curb-log/">Curb Log</a> · <a class="site" href="{up}../">USC Street Parking</a> · <a class="site" href="{up}">LA Street Rules</a> · <a class="site" href="https://citina.github.io/sf-streets/">SF Streets</a></span><span class="end"><span class="upd">Updated {d:%b} {d.day}, {d.year}</span><span class="dot"> · </span><a href="#about">About</a></span></nav>
+  <nav class="mast" aria-label="Sister sites"><span><a class="site" href="https://citina.github.io/curb-log/">Curb Log</a> · <a class="site" href="{up}../">USC Street Parking</a> · <a class="site" href="{up}">LA Street Parking</a> · <a class="site" href="https://citina.github.io/sf-streets/">SF Streets</a> · <a class="site" href="https://citina.github.io/la-walking/">LA Walking</a></span><span class="end"><span class="upd">Updated {d:%b} {d.day}, {d.year}</span><span class="dot"> · </span><a href="#about">About</a></span></nav>
   <nav class="crumbs" aria-label="You are here">{crumb}</nav>
 {body}
   <div class="note end" id="about">
@@ -517,11 +517,11 @@ def hood_page(h, near, hoods, meta, css):
   </section>''' if near_list else ""}
 
   <p class="note" style="margin-top:40px"><b>Where this comes from.</b> LADOT parking citations (data.lacity.org) from {start} to {end}, matched to blocks by address; posted sweeping routes from <a href="{ROUTES}">StreetsLA</a>; neighborhood outlines from the <a href="https://www.arcgis.com/home/item.html?id=d6c55385a0e749519f238b77135eafac">Los Angeles Times</a> (CC BY 4.0). A block is in {e} when its middle is. More in <a href="../../#method">How this was measured</a>.</p>"""
-    title = f"{name} street sweeping and parking tickets · LA Street Rules"
+    title = f"{name} street sweeping and parking tickets · LA Street Parking"
     path = f"neighborhoods/{h['slug']}/"
-    ld = crumbs_ld([("LA Street Rules", SITE + "streets/"), ("Neighborhoods", SITE + "streets/neighborhoods/"), (name, SITE + "streets/" + path)])
+    ld = crumbs_ld([("LA Street Parking", SITE + "streets/"), ("Neighborhoods", SITE + "streets/neighborhoods/"), (name, SITE + "streets/" + path)])
     return shell(title=title, desc=desc, path=path, css=css, built=meta["built"],
-                 crumbs=[("LA Street Rules", ""), ("Neighborhoods", "neighborhoods/"), (name, None)], body=body, jsonld=ld)
+                 crumbs=[("LA Street Parking", ""), ("Neighborhoods", "neighborhoods/"), (name, None)], body=body, jsonld=ld)
 
 
 def list_page(hoods, meta, css):
@@ -532,9 +532,9 @@ def list_page(hoods, meta, css):
   <ul class="hoodlist">{items}</ul>
   <p class="note" style="margin-top:28px">Neighborhood outlines from the <a href="https://www.arcgis.com/home/item.html?id=d6c55385a0e749519f238b77135eafac">Los Angeles Times</a> (CC BY 4.0).</p>"""
     desc = "Street-sweeping schedules and parking tickets for every neighborhood in the City of Los Angeles, block by block. Updated weekly."
-    ld = crumbs_ld([("LA Street Rules", SITE + "streets/"), ("Neighborhoods", SITE + "streets/neighborhoods/")])
-    return shell(title="Street sweeping by neighborhood in Los Angeles · LA Street Rules", desc=desc, path="neighborhoods/", css=css,
-                 built=meta["built"], crumbs=[("LA Street Rules", ""), ("Neighborhoods", None)], body=body, jsonld=ld)
+    ld = crumbs_ld([("LA Street Parking", SITE + "streets/"), ("Neighborhoods", SITE + "streets/neighborhoods/")])
+    return shell(title="Street sweeping by neighborhood in Los Angeles · LA Street Parking", desc=desc, path="neighborhoods/", css=css,
+                 built=meta["built"], crumbs=[("LA Street Parking", ""), ("Neighborhoods", None)], body=body, jsonld=ld)
 
 
 def sitemap(hoods, built):
@@ -559,7 +559,7 @@ def main():
         meta = get("index.json")
     except (OSError, ValueError) as err:
         # no data (the city-data release is missing): the map says its data didn't load, and the sitemap lists the two pages
-        print(f"::warning::no LA Street Rules data ({err}); no neighborhood pages this time")
+        print(f"::warning::no LA Street Parking data ({err}); no neighborhood pages this time")
         shutil.rmtree(OUT, ignore_errors=True)
         print(f"sitemap: {sitemap(hoods, None)} pages")
         return

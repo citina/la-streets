@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write docs/streets/hoods.json: the neighborhood outlines LA Street Rules draws on its city-wide map.
+"""Write docs/streets/hoods.json: the neighborhood outlines LA Street Parking draws on its city-wide map.
 
 They're the Los Angeles Times' neighborhood boundaries (CC BY 4.0) for the 114 neighborhoods fully or
 partly inside the City of Los Angeles, as the city publishes them on LA GeoHub, less the ones in SKIP.

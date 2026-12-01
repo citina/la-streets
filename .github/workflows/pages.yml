@@ -2,7 +2,7 @@ name: deploy page
 
 # Publishes docs/ to GitHub Pages on pushes that change it. weekly.yml starts it
 # by hand after its weekly run: pushes made with GITHUB_TOKEN don't trigger on: push.
-# LA Street Rules' data isn't in the repo; it comes from the city-data release, and so do its neighborhood pages.
+# LA Street Parking' data isn't in the repo; it comes from the city-data release, and so do its neighborhood pages.
 on:
   push:
     branches: [main]
@@ -26,14 +26,14 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Add the LA Street Rules data from the city-data release
+      - name: Add the LA Street Parking data from the city-data release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release download city-data --pattern streets-data.tar.gz --dir "$RUNNER_TEMP"; then
             tar -xzf "$RUNNER_TEMP/streets-data.tar.gz" -C docs/streets
           else
-            echo "::warning::no city-data release yet; LA Street Rules will say its data didn't load"
+            echo "::warning::no city-data release yet; LA Street Parking will say its data didn't load"
           fi
       # One page per neighborhood, which search engines can find (they can't see the map's # links), and the
       # sitemap listing every page. Written here from this week's data, never committed.

@@ -55,7 +55,7 @@
 
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-  body{background:var(--plane);color:var(--ink);font-family:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  body{margin:0;background:var(--plane);color:var(--ink);font-family:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
        font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
   main{max-width:1280px;margin:0 auto;padding:26px 20px 72px}
   a{color:var(--accent-ink)}
@@ -112,6 +112,19 @@
         font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
   .code b{font-weight:600;color:var(--ink-2);border:1px solid var(--edge);border-radius:3px;padding:1px 6px;letter-spacing:.04em}
   section{margin-top:56px;padding-top:28px;border-top:1px solid var(--rule)}
+  /* the sections under the map, from Summary down, are closed rows: the eyebrow and headline, opened with a tap */
+  section.secfold{margin-top:0;padding-top:0}
+  #answers{margin-top:56px}
+  section.secfold + section:not(.secfold){margin-top:56px}
+  .secfold>details>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:center;padding:22px 0}
+  .secfold>details>summary::-webkit-details-marker{display:none}
+  .secfold>details>summary>*{grid-column:1}
+  .secfold>details>summary h2{margin:8px 0 0}
+  .secfold>details>summary::after{content:"+";grid-column:2;grid-row:1/span 2;color:var(--ink-2);font-size:28px;line-height:1}
+  .secfold>details[open]>summary::after{content:"−"}
+  .secfold>details[open]>summary{padding-bottom:14px}
+  .secfold>details[open]{padding-bottom:28px}
+  @media (max-width:560px){ .secfold>details>summary h2{font-size:26px} .secfold>details>summary{padding:18px 0} }
   figure{margin:24px 0 30px}
   figcaption{font-size:14px;line-height:1.5;color:var(--ink-2);margin-top:10px;max-width:var(--measure)}
   .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -174,7 +187,7 @@
   .insights li::before{content:"";position:absolute;left:0;top:.52em;width:6px;height:6px;border-radius:50%;background:var(--ink)}
   .card{border-top:1px solid var(--rule);padding:16px 0 14px;margin-top:14px}
   .card h4{font-family:"Barlow Condensed","Barlow",sans-serif;font-size:22px;font-weight:700;line-height:1.1;color:var(--ink);margin:0 0 12px}
-  /* after street sweeping, a row per part, closed until tapped, with its short answer under its name (as on LA Street Rules) */
+  /* after street sweeping, a row per part, closed until tapped, with its short answer under its name (as on LA Street Parking) */
   .card.fold{padding:12px 0;margin-top:0}
   .card:not(.fold) + .card.fold{margin-top:14px}
   .fold>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline}
@@ -221,7 +234,7 @@
   .win{fill:color-mix(in oklab, var(--ink) 10%, var(--surface))}
   .sw.win{background:color-mix(in oklab, var(--ink) 10%, var(--surface))}
   /* the example block's sign on the street (Google's Street View, in its own frame) beside the sign this page draws,
-     as on LA Street Rules */
+     as on LA Street Parking */
   .cmp{display:flex;gap:18px 28px;align-items:flex-start}
   .cmp-a{flex:1 1 auto;min-width:0;max-width:560px}
   .cmp-b{flex:none}
@@ -285,7 +298,7 @@
   .c-miss{fill:none;stroke:var(--edge);stroke-width:1}
   .c-hol{fill:var(--well);stroke:none}
   #cal svg{max-width:none}
-  #cal,#lag,.heatbox{max-width:var(--measure)}   /* as wide as the text above them, not the whole page (as on LA Street Rules) */
+  #cal,#lag,.heatbox{max-width:var(--measure)}   /* as wide as the text above them, not the whole page (as on LA Street Parking) */
   .heat{display:grid;grid-template-columns:44px repeat(12,minmax(40px,1fr));gap:3px;min-width:560px}
   .heat .hl{font:12px "IBM Plex Mono",monospace;color:var(--ink-2);display:flex;align-items:center}
   .heat .hc{justify-content:center}
@@ -295,7 +308,7 @@
   .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 24px;margin:16px 0 0;padding:0;list-style:none;font-size:14px;color:var(--ink-2)}
   .notes b{color:var(--ink);font-weight:600;display:block}
   .tool{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px}
-  /* the method: one row per topic, closed until tapped, so the page ends sooner (as on LA Street Rules) */
+  /* the method: one row per topic, closed until tapped, so the page ends sooner (as on LA Street Parking) */
   .method{max-width:var(--measure);margin:18px 0 0}
   .method details{border-top:1px solid var(--rule)}
   .method summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;padding:12px 2px;font-weight:600}
@@ -312,7 +325,7 @@
 </style>
 
 <main>
-  <nav class="mast" aria-label="Sister sites"><span><span class="other"><a class="site" href="https://citina.github.io/curb-log/">Curb Log</a> · </span><span class="site here" aria-current="page">USC Street Parking</span><span class="other"> · <a class="site" href="streets/">LA Street Rules</a> · <a class="site" href="https://citina.github.io/sf-streets/">SF Streets</a> · <a class="site" href="https://citina.github.io/la-walking/">LA Walking</a></span><span class="more"><a class="site" href="#sibs" id="moreSites">More sites ↓</a></span></span><span class="end"><span id="mastRange">Updated weekly</span><span class="dot"> · </span><a href="#about">About</a></span></nav>
+  <nav class="mast" aria-label="Sister sites"><span><span class="other"><a class="site" href="https://citina.github.io/curb-log/">Curb Log</a> · </span><span class="site here" aria-current="page">USC Street Parking</span><span class="other"> · <a class="site" href="streets/">LA Street Parking</a> · <a class="site" href="https://citina.github.io/sf-streets/">SF Streets</a> · <a class="site" href="https://citina.github.io/la-walking/">LA Walking</a></span><span class="more"><a class="site" href="#sibs" id="moreSites">More sites ↓</a></span></span><span class="end"><span id="mastRange">Updated weekly</span><span class="dot"> · </span><a href="#about">About</a></span></nav>
   <div class="intro">
   <h1>USC Street Parking</h1>
   <div class="howto"><span class="howto-lab">How to use</span>
@@ -344,9 +357,9 @@
     <aside class="panel" id="panel" aria-live="polite"></aside>
   </div>
 
-  <section id="answers">
-    <div class="code"><b>Summary</b> Short answers</div>
-    <h2>Across campus</h2>
+  <section id="answers" class="secfold"><details>
+    <summary><div class="code"><b>Summary</b> Short answers</div>
+    <h2>Across campus</h2></summary>
     <div class="verdict">
       <div class="vrow">
         <div class="vq">Thursday, meter not paid</div>
@@ -364,11 +377,11 @@
         <div class="vn">3<small>meter waves a day</small></div>
       </div>
     </div>
-  </section>
+  </details></section>
 
-  <section id="sweep">
-    <div class="code"><b>Sweeping</b> Near campus</div>
-    <h2>Street sweeping runs twice a month, and the officer usually comes in the first hour</h2>
+  <section id="sweep" class="secfold"><details>
+    <summary><div class="code"><b>Sweeping</b> Near campus</div>
+    <h2>Street sweeping runs twice a month, and the officer usually comes in the first hour</h2></summary>
     <p id="sweepIntro"></p>
     <div class="aside">
       <b>Street sweeping signs.</b> LADOT says parking is legal on a street's off weeks, even where the sign shows only the day, and said officers would enforce street sweeping only on days that sweeping happens (<a href="https://ladot.lacity.gov/dotnews/weekly-update-march-4-2021">LADOT, March 2021</a>). The weeks on this page are from <a href="https://www.arcgis.com/home/item.html?id=0e16fa641a0846a3ae29bffb150314dc">StreetsLA's list</a> of posted routes; for the official schedule, look up your street at <a href="https://streets.lacity.gov/services/street-sweeping">streets.lacity.gov</a>.
@@ -401,11 +414,11 @@
       <div id="lag"></div>
       <figcaption id="lagCap"></figcaption>
     </figure>
-  </section>
+  </details></section>
 
-  <section id="meters">
-    <div class="code"><b>Meters</b> Near campus</div>
-    <h2>Meters get three waves a day, plus Saturday mornings</h2>
+  <section id="meters" class="secfold"><details>
+    <summary><div class="code"><b>Meters</b> Near campus</div>
+    <h2>Meters get three waves a day, plus Saturday mornings</h2></summary>
     <p>Meters near campus are enforced Monday to Saturday, 8 am to 8 pm. No meter tickets were written here on a Sunday. Across all the metered blocks, tickets come in waves: late morning, early afternoon and around 4 pm. The 3 pm hour has fewer, but tickets are still written then. On weekdays, 8–10 am is nearly empty, but on Saturday it is one of the busiest times of the week.</p>
     <figure>
       <div class="chips" id="heatToggle" style="margin-bottom:12px">
@@ -419,11 +432,11 @@
     <div class="aside">
       <b>Checking against Curb Log's sensors.</b> Meter tickets record the space ID, like <span class="mono">C964</span>, and those are the same IDs Curb Log's sensors use. From 12 May to 30 June 2026, 168 meter tickets were written on sensored spaces. For 83% of them, the sensor showed the space occupied at that moment. The ticketed cars had been parked for a median of 2 h 20 min, and half of them drove off within an hour of the ticket.
     </div>
-  </section>
+  </details></section>
 
-  <section id="method">
-    <div class="code"><b>Method</b> How this was measured</div>
-    <h2>How this was measured, and what it can't tell you</h2>
+  <section id="method" class="secfold"><details>
+    <summary><div class="code"><b>Method</b> How this was measured</div>
+    <h2>How this was measured, and what it can't tell you</h2></summary>
     <div class="method">
       <details><summary>Data</summary>
         <p id="mData"></p></details>
@@ -445,12 +458,12 @@
           <li><a href="https://citina.github.io/curb-log/">Curb Log</a>, sensor occupancy on Vermont Ave from W 36th St down to about W 37th St (both sides), and on W 36th St just west of Vermont</li>
         </ul></details>
     </div>
-  </section>
+  </details></section>
   <section id="about">
     <div class="code"><b>About</b> These pages</div>
     <p class="about">Made by Citina Liang with Claude Code in less than a week. The page updates itself weekly. All sources are from official public data. <a href="https://www.linkedin.com/in/citina/">LinkedIn</a> · <a href="https://github.com/citina/la-streets">GitHub</a> · <a href="mailto:citina.liang@gmail.com">citina.liang@gmail.com</a></p>
     <div class="sibs" id="sibs">
-      <a class="sib" href="streets/"><div class="sib-name">LA Street Rules</div><div class="sib-txt">Every block in the City of Los Angeles: its sweeping schedule, its meters, and what gets ticketed there.</div></a>
+      <a class="sib" href="streets/"><div class="sib-name">LA Street Parking</div><div class="sib-txt">Every block in the City of Los Angeles: its sweeping schedule, its meters, and what gets ticketed there.</div></a>
       <a class="sib" href="https://citina.github.io/curb-log/"><div class="sib-name">Curb Log</div><div class="sib-txt">Available parking right now on Vermont Ave by W 36th St, and how it usually changes on weekdays, from LADOT's parking sensors.</div></a>
       <a class="sib" href="https://citina.github.io/sf-streets/"><div class="sib-name">SF Streets</div><div class="sib-txt">San Francisco block by block: whether you can park there and for how long, and, on foot, what gets reported to police and how often people walking are hit nearby.</div></a>
       <a class="sib" href="https://citina.github.io/la-walking/"><div class="sib-name">LA Walking</div><div class="sib-txt">Pick a spot in Los Angeles to see what gets reported to police around it, and how often people walking are hit by cars there.</div></a>
@@ -590,7 +603,7 @@ function toImg(e){ const r=svg.getBoundingClientRect(); return {x:vb.x+(e.client
 function zoomAt(f, cx, cy){ const nw=Math.min(maxW(),Math.max(W/10,vb.w*f)), k=nw/vb.w; vb.x=cx-(cx-vb.x)*k; vb.y=cy-(cy-vb.y)*k; vb.w=nw; setVB(); }
 wrap.addEventListener('wheel',e=>{ if(!(e.ctrlKey||e.metaKey)) return; e.preventDefault(); const p=toImg(e); zoomAt(Math.exp(e.deltaY*0.01),p.x,p.y); },{passive:false});
 const ptrs=new Map(); let dragged=false, down=null, pinch=null, pinchFrame=0;
-// two fingers: the map spot between them stays under them, so they pinch and move the map at once (as on LA Street Rules).
+// two fingers: the map spot between them stays under them, so they pinch and move the map at once (as on LA Street Parking).
 // With more fingers down the first two steer, and whenever a finger comes or goes the pinch starts over from where they are
 const fingers=()=>{ const [a,b]=[...ptrs.values()]; return {x:(a.x+b.x)/2, y:(a.y+b.y)/2, d:Math.hypot(a.x-b.x,a.y-b.y)}; };
 const startPinch=()=>{ const f=fingers(); pinch={d:f.d, p:toImg({clientX:f.x,clientY:f.y})}; };
@@ -627,10 +640,10 @@ function focusBlock(b){ const [x1,y1,x2,y2]=b.seg, m=vb.w*0.06;
 const stacked=()=>matchMedia('(max-width:1000px)').matches;
 function sizeMap(){ const st=stacked(), full=vb.w>=maxW()-1e-6;
   wrap.style.aspectRatio=st?'auto':`${W} / ${Hh}`;
-  // phones: taller than wide (it starts zoomed in a little, cut at the sides), but at most 60% of the screen, since a
-  // finger on the map moves the map and the page needs room to scroll by
+  // phones: 60% of the screen tall, like LA Street Parking (it starts zoomed in a little, cut at the sides); no more,
+  // since a finger on the map moves the map and the page needs room to scroll by
   const tall=matchMedia('(max-width:560px)').matches;
-  wrap.style.height=st?Math.round(tall?Math.min(wrap.clientWidth*1.3, innerHeight*0.6):Math.min(wrap.clientWidth*Hh/W, innerHeight*0.72))+'px':'';
+  wrap.style.height=st?Math.round(tall?Math.max(280,Math.min(innerHeight*0.6,520)):Math.min(wrap.clientWidth*Hh/W, innerHeight*0.72))+'px':'';
   asp=st&&wrap.clientWidth?wrap.clientHeight/wrap.clientWidth:Hh/W;
   if(full) fitAll(); else setVB(); }
 // after a tap on the map in the stacked layout, bring the panel's title up if it's below the fold
@@ -767,7 +780,7 @@ function meterCard(host, b){
   const how=H('details',{className:'how'},host); H('summary',{textContent:'How this is estimated'},how); H('p',{},how);
   draw();
 }
-// a part of the card that opens on tap (as on LA Street Rules). Its insides are drawn when it first opens, since the charts are
+// a part of the card that opens on tap (as on LA Street Parking). Its insides are drawn when it first opens, since the charts are
 // drawn at their real width, and one left open stays open for the next block
 const openFolds=new Set();
 function fold(host, key, title, peek, fill){
@@ -929,11 +942,12 @@ drawLag();
 })();
 
 // beside the map (wide screens), the card starts level with the map itself, under the chips and search box (as on
-// LA Street Rules); the bar can wrap to two lines, so it's measured, not fixed
+// LA Street Parking); the bar can wrap to two lines, so it's measured, not fixed
 const mapcol=$('.mapcol');
 function levelCard(){ $('#panel').style.marginTop=stacked()?'':Math.round(wrap.getBoundingClientRect().top-mapcol.getBoundingClientRect().top)+'px'; }
 new ResizeObserver(levelCard).observe(mapcol); addEventListener('resize',levelCard); levelCard();
 // charts are drawn at their real width, so redraw when the width changes (not on height-only changes like a phone's URL bar)
+$('#sweep>details').addEventListener('toggle',e=>{ if(e.target.open){ drawLag(); drawCal(); } });
 let lastW=innerWidth, rt=0;
 addEventListener('resize',()=>{ if(innerWidth===lastW) return; lastW=innerWidth; clearTimeout(rt);
   rt=setTimeout(()=>{ sizeMap(); if(selected!==null) select(selected,false); drawLag(); drawCal(); },150); });

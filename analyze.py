@@ -40,7 +40,7 @@ print(f"{len(d):,} tickets; window {START.date()} to {END.date()}: {len(w):,}")
 
 # ---------- block geometry: all years, for a steadier line ----------
 # Which compass side has the even house numbers comes from the city's street centerlines, which give each
-# segment's address range per side, matched the same way as on LA Street Rules. Without them (the city's map
+# segment's address range per side, matched the same way as on LA Street Parking. Without them (the city's map
 # server was down), or where they don't say, it comes from where the even and odd tickets sit.
 geo = {}
 a = d.dropna(subset=["street", "block", "lat"])

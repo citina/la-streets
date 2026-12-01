@@ -1,6 +1,6 @@
-# LA Street Rules & USC Street Parking
+# LA Street Parking & USC Street Parking
 
-**[LA Street Rules](https://citina.github.io/la-streets/streets/)** is a map of the City of Los Angeles that answers,
+**[LA Street Parking](https://citina.github.io/la-streets/streets/)** (called LA Street Rules until December 2026) is a map of the City of Los Angeles that answers,
 for any block:
 
 - **When is it swept?** The day, hours and weeks of the month for each side of the street, and the next sweep dates.
@@ -9,7 +9,7 @@ for any block:
 
 Most LA streets have been swept every other week since 2021, like the 2nd & 4th Thursdays of the month, but many signs
 still say just "No parking Thursday". LADOT's tickets show when enforcement actually comes, one ticket at a time. LA
-Street Rules reads the last two years of them (about 3.9 million), matches most of them by address to one of about
+Street Parking reads the last two years of them (about 3.9 million), matches most of them by address to one of about
 48,000 blocks, and takes each side's sweeping weeks and times from StreetsLA's posted routes. It's rebuilt every week.
 
 **[USC Street Parking](https://citina.github.io/la-streets/)** (called USC Ticket Clock until October 2026) is where it started: the streets around campus, in more
@@ -21,7 +21,7 @@ ticketed there, and tap a kind of ticket to see what time of day it's written.*
 
 ## Look up a block
 
-![A block's card on LA Street Rules: both sides' sweeping signs with their next dates, and the block's meters](readme/streets-block.png)
+![A block's card on LA Street Parking: both sides' sweeping signs with their next dates, and the block's meters](readme/streets-block.png)
 *S Mariposa Ave, 600 block, in Koreatown: the east side is swept on the 2nd & 4th Thursdays and the west side on the
 2nd & 4th Wednesdays. It has 47 metered spaces, and the card gives the chance of a meter ticket by day.*
 
@@ -92,7 +92,7 @@ at [streets.lacity.gov](https://streets.lacity.gov/services/street-sweeping).
 
 Two hand-written pages with no map library: the maps are SVG over OpenStreetMap tiles.
 
-- **LA Street Rules** is [`docs/streets/index.html`](docs/streets/index.html), with no build step. `fetch_city.py`
+- **LA Street Parking** is [`docs/streets/index.html`](docs/streets/index.html), with no build step. `fetch_city.py`
   downloads two years of city-wide tickets, the city's street centerlines, LADOT's meter inventory and StreetsLA's
   posted sweeping routes. `analyze_city.py` matches each ticket's address to a block and side, works out each block's
   rules, and splits the blocks into small map cells that load as you zoom in, plus a search index.
@@ -107,12 +107,12 @@ Two hand-written pages with no map library: the maps are SVG over OpenStreetMap 
   sweeping routes, ticket-kind names, and the street centerlines (matching an address to its street, and which compass
   side of a block has the even house numbers).
 
-On LA Street Rules, the map images come from OpenStreetMap and the block data from GitHub Pages, one small area at a
+On LA Street Parking, the map images come from OpenStreetMap and the block data from GitHub Pages, one small area at a
 time, so both can tell roughly which part of the city you're looking at. "Show blocks near me" only moves the map; the page doesn't send or
 save your location.
 
 **Weekly update.** Every Monday, [`.github/workflows/weekly.yml`](.github/workflows/weekly.yml) reruns both pipelines
-on GitHub Actions. LA Street Rules' data (about 16 MB of JSON) isn't committed: it goes to the `city-data` release,
+on GitHub Actions. LA Street Parking' data (about 16 MB of JSON) isn't committed: it goes to the `city-data` release,
 overwritten each week, and `pages.yml` unpacks it into `docs/streets/data/` when it publishes. The raw downloads are
 kept in the `city-downloads` release, so a run refreshes only the recent ticket months, a few older ones, and the
 street centerlines once a month; if a city server is down, it keeps the older copy. The USC job commits the new

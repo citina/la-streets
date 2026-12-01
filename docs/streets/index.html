@@ -1,17 +1,17 @@
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LA street sweeping schedule for every block · LA Street Rules</title>
+<title>LA street sweeping schedule for every block · LA Street Parking</title>
 <meta name="description" content="Most LA streets are swept twice a month, but the sign often doesn't say which weeks. Look up any block's sweep days and next dates. Updated weekly.">
 <!-- Hand-written page (no build step). Its data in data/ is made by analyze_city.py and published by the weekly workflow. -->
 <!-- Home Screen: the app name, icon and "Add to Home Screen" button (../home.js) -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="../icons/la-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="../icons/la-180.png?v=2">
-<meta name="apple-mobile-web-app-title" content="Street Rules">
+<meta name="apple-mobile-web-app-title" content="LA Parking">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d0d0d">
-<script src="../home.js" data-app="LA Street Rules" defer></script>
+<script src="../home.js" data-app="LA Street Parking" defer></script>
 <!-- Visit counts: GoatCounter, no cookies; the note at the end of the page says so. It comes after home.js, which sets what it records. -->
 <script data-goatcounter="https://citina.goatcounter.com/count" defer src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,8 +66,9 @@
   /* about these pages, with the sister sites, at the end of the page */
   .about{margin:12px 0 0;font-size:16px;line-height:1.5;color:var(--ink-2)}
   .about b{color:var(--ink);font-weight:600}
-  .sibs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 0}
-  @media (max-width:900px){ .sibs{grid-template-columns:minmax(0,1fr)} }
+  .sibs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0 0}
+  @media (max-width:1100px){ .sibs{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:620px){ .sibs{grid-template-columns:minmax(0,1fr)} }
   .sib{display:block;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;color:inherit;text-decoration:none}
   .sib:hover{border-color:var(--ink-3)}
   .sib-name{font-family:"Barlow Condensed","Barlow",system-ui,sans-serif;font-weight:700;font-size:26px;line-height:1.05;color:var(--ink)}
@@ -290,9 +291,9 @@
 </style>
 
 <main>
-  <nav class="mast" aria-label="Sister sites"><span><a class="site" href="https://citina.github.io/curb-log/">Curb Log</a> · <a class="site" href="../">USC Street Parking</a> · <span class="site here" aria-current="page">LA Street Rules</span> · <a class="site" href="https://citina.github.io/sf-streets/">SF Streets</a></span><span class="end"><span id="mastRange">Updated weekly</span><span class="dot"> · </span><a href="#about">About</a></span></nav>
+  <nav class="mast" aria-label="Sister sites"><span><a class="site" href="https://citina.github.io/curb-log/">Curb Log</a> · <a class="site" href="../">USC Street Parking</a> · <span class="site here" aria-current="page">LA Street Parking</span> · <a class="site" href="https://citina.github.io/sf-streets/">SF Streets</a> · <a class="site" href="https://citina.github.io/la-walking/">LA Walking</a></span><span class="end"><span id="mastRange">Updated weekly</span><span class="dot"> · </span><a href="#about">About</a></span></nav>
   <div class="intro">
-    <h1>LA Street Rules</h1>
+    <h1>LA Street Parking</h1>
     <p class="lede">Find street-sweeping dates and parking-ticket patterns for any block in the City of LA. Enter an address or select a block on the map. <span id="exAsk" hidden>How reliable is it? <a href="#sweep" id="exLink">See an example</a></span></p>
   </div>
 
@@ -380,6 +381,7 @@
       <a class="sib" href="../"><div class="sib-name">USC Street Parking</div><div class="sib-txt">The streets around USC in more detail: when sweeping tickets land and how often meter officers come by.</div></a>
       <a class="sib" href="https://citina.github.io/curb-log/"><div class="sib-name">Curb Log</div><div class="sib-txt">Available parking right now on Vermont Ave by W 36th St, and how it usually changes on weekdays, from LADOT's parking sensors.</div></a>
       <a class="sib" href="https://citina.github.io/sf-streets/"><div class="sib-name">SF Streets</div><div class="sib-txt">San Francisco block by block: whether you can park there and for how long, and, on foot, what gets reported to police and how often people walking are hit nearby.</div></a>
+      <a class="sib" href="https://citina.github.io/la-walking/"><div class="sib-name">LA Walking</div><div class="sib-txt">Pick a spot in Los Angeles to see what gets reported to police around it, and how often people walking are hit by cars there.</div></a>
     </div>
   </section>
   <div class="note end">

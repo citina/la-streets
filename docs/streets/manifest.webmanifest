@@ -1,7 +1,7 @@
 {
   "id": "/la-streets/streets/",
-  "name": "LA Street Rules",
-  "short_name": "Street Rules",
+  "name": "LA Street Parking",
+  "short_name": "LA Parking",
   "description": "Street-sweeping dates and parking-ticket patterns for any block in the City of LA.",
   "start_url": "./",
   "scope": "./",
