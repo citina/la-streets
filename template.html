@@ -10,7 +10,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d0d0d">
 <script src="home.js" data-app="USC Street Parking" defer></script>
-<!-- Visit counts: GoatCounter, no cookies; the note at the end of the page says so. It comes after home.js, which sets what it records. -->
+<!-- Visit counts: GoatCounter, no cookies. It comes after home.js, which sets what it records. -->
 <script data-goatcounter="https://citina.goatcounter.com/count" defer src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,8 +65,11 @@
   .mast a{color:inherit}
   .mast .site{white-space:nowrap}
   .mast .here{color:var(--ink)}
-  /* a phone: "About" stays top right while the site names wrap, and the date gets its own line under them */
+  .mast .more{display:none}
+  /* a phone: the site names become one "More sites" link to their cards at the end (this page's name is the title
+     right below), "About" stays top right, and the date gets its own line under them */
   @media (max-width:560px){
+    .mast .other,.mast .here{display:none} .mast .more{display:inline}
     .mast{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
     .mast .end{display:contents}
     .mast .end a{grid-area:1/2}
@@ -88,6 +91,16 @@
   .lede{font-size:18.5px;line-height:1.5;color:var(--ink-2);max-width:var(--measure);margin:0}
   .note{font-size:14px;line-height:1.5;color:var(--ink-2);max-width:var(--measure);margin:0}
   .intro{margin:0 0 26px}
+  /* "How to use": three short steps under the lede, in a row on wide screens, a list on phones */
+  .howto{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0;font-size:16px;line-height:1.4;color:var(--ink-2)}
+  .howto-lab{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+  .howto ol{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;padding:0;list-style:none;counter-reset:step}
+  .howto li{counter-increment:step;position:relative;padding-left:28px}
+  .howto li::before{content:counter(step);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--plane);
+    font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:12px;font-weight:600;line-height:20px;text-align:center}
+  .howto b{color:var(--ink);font-weight:600}
+  @media (max-width:700px){ .howto{flex-direction:column;gap:8px} .howto ol{flex-direction:column;gap:6px} }
+  .p-ex{font-size:14px;line-height:1.45;color:var(--ink-2);margin:0 0 8px}
   .note b{color:var(--ink);font-weight:600}
   .note p{margin:0 0 6px;max-width:none}
   .note a{color:inherit}
@@ -138,24 +151,24 @@
   .mapwrap{position:relative;background:var(--surface);border:1px solid var(--rule);border-radius:12px;overflow:hidden;
            touch-action:none;user-select:none;-webkit-user-select:none}
   .mapwrap svg{width:100%;height:100%;display:block;max-width:none}
+  /* phones: the map runs edge to edge, past main's padding and the body's margin */
+  @media (max-width:560px){ .mapwrap{margin:0 calc(50% - 50vw);border-radius:0;border-left:0;border-right:0} }
   .basemap{filter:var(--map-filter)}
   .zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:4px}
   .zoom button{width:34px;height:34px;border-radius:8px;border:1px solid var(--edge);background:var(--surface);color:var(--ink);
                font:600 18px/1 "Barlow",sans-serif;cursor:pointer}
-  .zoom button.fit{font-size:11px;font-family:"IBM Plex Mono",monospace}
+  .zoom button.fit{display:grid;place-items:center} .zoom button.fit svg{width:16px;height:16px}
   .maptag{position:absolute;bottom:6px;font-size:12px;padding:1px 6px;border-radius:4px;color:var(--ink-2);
           background:color-mix(in oklab,var(--surface) 88%,transparent)}
-  .maptag.r{right:8px} .maptag.l{left:8px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-2)}
-  .maptag .touch{display:none}
-  @media (pointer:coarse){ .maptag .mouse{display:none} .maptag .touch{display:inline} }
-  @media (max-width:560px){ .maptag.l{top:10px;bottom:auto} }   /* phones: the hint and the credit don't fit on one line */
+  .maptag.r{right:8px}
   .seg{fill:none;stroke-linecap:round}
   .hit{fill:none;stroke:transparent;stroke-width:16;cursor:pointer}
 
   .panel{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px 18px 6px;scroll-margin-top:12px}
   .p-title{font-family:"Barlow Condensed","Barlow",sans-serif;font-weight:700;font-size:32px;line-height:1;margin:4px 0 6px}
   .p-sub{font-size:15px;color:var(--ink-2)}
-  .p-nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:thin}
+  .p-navlab{font-size:14px;color:var(--ink-2);margin:12px 0 0}
+  .p-nav{display:flex;gap:6px;overflow-x:auto;padding:6px 0 2px;scrollbar-width:thin}
   .p-nav .chip{flex:none}
   .insights{list-style:none;padding:12px 14px;margin:0 0 14px;display:grid;gap:9px;background:var(--well);border-radius:10px}
   .insights li{padding-left:15px;position:relative;font-size:15px;line-height:1.45}
@@ -260,7 +273,7 @@
   .va{font-size:16px;line-height:1.45;max-width:56ch}
   .vn{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:28px;font-weight:600;text-align:right;line-height:1;white-space:nowrap}
   .vn small{display:block;font-size:12px;font-weight:400;color:var(--panel-ink-2);margin-top:7px}
-  @media (max-width:560px){ .vrow{grid-template-columns:1fr} .vn{text-align:left} }
+  @media (max-width:560px){ .vrow{display:flex;flex-direction:column;align-items:stretch;gap:10px} .vq{order:-2} .vn{order:-1;text-align:left} }
   /* wide screens: the three answers side by side as cards, stat on top */
   @media (min-width:1001px){
     .verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0}
@@ -300,10 +313,16 @@
 </style>
 
 <main>
-  <nav class="mast" aria-label="Sister sites"><span><a class="site" href="https://citina.github.io/curb-log/">Curb Log</a> · <span class="site here" aria-current="page">USC Street Parking</span> · <a class="site" href="streets/">LA Street Rules</a> · <a class="site" href="https://citina.github.io/sf-streets/">SF Streets</a></span><span class="end"><span id="mastRange">Updated weekly</span><span class="dot"> · </span><a href="#about">About</a></span></nav>
+  <nav class="mast" aria-label="Sister sites"><span><span class="other"><a class="site" href="https://citina.github.io/curb-log/">Curb Log</a> · </span><span class="site here" aria-current="page">USC Street Parking</span><span class="other"> · <a class="site" href="streets/">LA Street Rules</a> · <a class="site" href="https://citina.github.io/sf-streets/">SF Streets</a></span><span class="more"><a class="site" href="#sibs" id="moreSites">More sites ↓</a></span></span><span class="end"><span id="mastRange">Updated weekly</span><span class="dot"> · </span><a href="#about">About</a></span></nav>
   <div class="intro">
   <h1>USC Street Parking</h1>
-  <p class="lede" id="lede">Street parking near USC: which weeks each street is swept, the next sweep dates, and how often meters are checked. Search for a street or select one on the map. How reliable is it? <a href="#calFig" id="exLink">See an example</a></p>
+  <div class="howto"><span class="howto-lab">How to use</span>
+    <ol>
+      <li>Search a street or tap one on the map</li>
+      <li>See which weeks it's swept and the next dates</li>
+      <li>Switch to <b>Meter patrols</b> to see the chance of a ticket at an unpaid meter</li>
+    </ol>
+  </div>
   </div>
 
   <div class="explorer" id="explorer">
@@ -318,8 +337,7 @@
         <datalist id="qlist"></datalist>
       </div>
       <div class="mapwrap" id="mapwrap">
-        <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" class="fit" aria-label="Show whole area">ALL</button></div>
-        <span class="maptag l"><span class="mouse">drag to move · ⌘/ctrl-scroll to zoom</span><span class="touch">drag to move · pinch to zoom</span></span>
+        <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" class="fit" aria-label="Show the whole area" title="Show the whole area"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
         <span class="maptag r">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</span>
       </div>
       <ul class="legend" id="mapLegend"></ul>
@@ -432,7 +450,7 @@
   <section id="about">
     <div class="code"><b>About</b> These pages</div>
     <p class="about">Made by Citina Liang with Claude Code in less than a week. The page updates itself weekly. All sources are from official public data. <a href="https://www.linkedin.com/in/citina/">LinkedIn</a> · <a href="https://github.com/citina/la-streets">GitHub</a> · <a href="mailto:citina.liang@gmail.com">citina.liang@gmail.com</a></p>
-    <div class="sibs">
+    <div class="sibs" id="sibs">
       <a class="sib" href="streets/"><div class="sib-name">LA Street Rules</div><div class="sib-txt">Every block in the City of Los Angeles: its sweeping schedule, its meters, and what gets ticketed there.</div></a>
       <a class="sib" href="https://citina.github.io/curb-log/"><div class="sib-name">Curb Log</div><div class="sib-txt">Available parking right now on Vermont Ave by W 36th St, and how it usually changes on weekdays, from LADOT's parking sensors.</div></a>
       <a class="sib" href="https://citina.github.io/sf-streets/"><div class="sib-name">SF Streets</div><div class="sib-txt">San Francisco block by block: whether you can park there and for how long, and, on foot, what gets reported to police and how often people walking are hit nearby.</div></a>
@@ -440,7 +458,6 @@
   </section>
   <div class="note end">
     <p><b>Not a guide to parking illegally.</b> This page doesn't suggest parking anywhere, or at any time, the rules don't allow. It shows when and where LADOT has written tickets, so the rules on each block and how they're enforced are easier to understand. Past tickets don't predict the next one: an officer can come by at any time, and a quiet hour in the data can still end in a ticket.</p>
-    <p><b>Visit counts.</b> To count visits, the page tells GoatCounter which page you opened, the site that linked here (or that you opened it from your Home Screen), your screen size and any tap on “Add to Home Screen” (on Android, also whether you then installed it). GoatCounter also sees your browser and system and, from your IP address, your country (and state, in the US). It uses no cookies, and it doesn't save your IP address with the counts, though it holds it for 8 hours after your visit to tell repeat visits apart.</p>
   </div>
 </main>
 <div id="tip" hidden></div>
@@ -540,20 +557,18 @@ function drawColor(){
       groups.forEach(g=>{ const s=g[0], n=g.reduce((a,x)=>a+x.n,0), o=groups.length>1?sideOff(b,s.side):0;
         S('path',{d:segD(b,o),class:'seg',stroke:dayCol(s.dow),'stroke-width':n>=20?4:3,'stroke-opacity':n>=20?1:.7,'vector-effect':'non-scaling-stroke'},gCol); }); });
     const cnt={}; BL.forEach(b=>b.sweep.forEach(s=>cnt[s.dow]=(cnt[s.dow]||0)+1));
-    Object.keys(cnt).sort().forEach(d=>{ const li=H('li',{},lg); H('span',{className:'sw bar'},li).style.background=dayCol(+d); li.append(`${DAYLONG[d]} (${cnt[d]} sides)`); });
-    const ns=BL.filter(b=>!b.sweep.length), nm=ns.filter(b=>b.mspaces).length;
-    metLegend(lg, `metered, no sweeping schedule found (${nm} blocks)`);
-    const li=H('li',{},lg); H('span',{className:'sw bar'},li).style.background='var(--ink-3)'; li.append(`no sweeping schedule found (${ns.length-nm} blocks)`);
-    legendNote(lg, `No schedule found: fewer than ${D.rules.sweep_min} sweeping tickets on either side in two years. Streets with no line: fewer than ${D.rules.min_tix} tickets of any kind.`);
+    Object.keys(cnt).sort().forEach(d=>{ const li=H('li',{},lg); H('span',{className:'sw bar'},li).style.background=dayCol(+d); li.append(DAYLONG[d]); });
+    metLegend(lg, 'metered');
+    const li=H('li',{},lg); H('span',{className:'sw bar'},li).style.background='var(--ink-3)'; li.append('no sweeping schedule found');
   } else {
     const mb=BL.filter(b=>b.meter), vmax=Math.max(...mb.map(b=>visitsPerDay(b.meter)));
     mb.forEach(b=>{ const s=visitsPerDay(b.meter)/vmax;
       const p=S('path',{d:segD(b,0),class:'seg','stroke-width':3+4*s,'vector-effect':'non-scaling-stroke'},gCol);
       p.style.stroke=`color-mix(in oklab, var(--accent) ${Math.round(35+65*s)}%, var(--surface))`; });
     const li=H('li',{},lg); const g=H('span',{className:'sw bar'},li); g.style.width='54px'; g.style.background='linear-gradient(90deg, color-mix(in oklab, var(--accent) 35%, var(--surface)), var(--accent))';
-    li.append(`fewer → more meter-officer visits a weekday (${mb.length} metered blocks)`);
+    li.append('fewer → more meter-officer visits a weekday');
     const few=BL.filter(b=>!b.meter&&b.mspaces); few.forEach(metDots);
-    metLegend(lg, `metered, too few meter tickets to model (${few.length})`);
+    metLegend(lg, 'metered, too few meter tickets to model');
     const l2=H('li',{},lg); H('span',{className:'sw bar'},l2).style.background='var(--ink-3)'; l2.append('no meters');
     legendNote(lg, `Streets with no line: fewer than ${D.rules.min_tix} tickets of any kind in two years.`);
   }
@@ -612,7 +627,10 @@ function focusBlock(b){ const [x1,y1,x2,y2]=b.seg, m=vb.w*0.06;
 const stacked=()=>matchMedia('(max-width:1000px)').matches;
 function sizeMap(){ const st=stacked(), full=vb.w>=maxW()-1e-6;
   wrap.style.aspectRatio=st?'auto':`${W} / ${Hh}`;
-  wrap.style.height=st?Math.round(Math.min(wrap.clientWidth*Hh/W, innerHeight*0.72))+'px':'';
+  // phones: taller than wide (it starts zoomed in a little, cut at the sides), but at most 60% of the screen, since a
+  // finger on the map moves the map and the page needs room to scroll by
+  const tall=matchMedia('(max-width:560px)').matches;
+  wrap.style.height=st?Math.round(tall?Math.min(wrap.clientWidth*1.3, innerHeight*0.6):Math.min(wrap.clientWidth*Hh/W, innerHeight*0.72))+'px':'';
   asp=st&&wrap.clientWidth?wrap.clientHeight/wrap.clientWidth:Hh/W;
   if(full) fitAll(); else setVB(); }
 // after a tap on the map in the stacked layout, bring the panel's title up if it's below the fold
@@ -762,10 +780,12 @@ const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 function select(i, focus){
   selected=i; const b=BL[i], p=$('#panel'); p.innerHTML=''; if(hlStreet&&b.street!==hlStreet) hlStreet=null;
   const groups=sweepGroups(b);
+  if(i!==exampleIdx) exampleIdx=-1;
+  else H('div',{className:'p-ex',textContent:'Showing an example. Search a street or tap the map to see yours.'},p);
   H('div',{className:'p-title',textContent:name(b)},p);
   H('div',{className:'p-sub',textContent:`${b.n.toLocaleString()} tickets since ${since()}`},p);
   const sib=streets[b.street];
-  if(sib.length>1){ const nav=H('div',{className:'p-nav'},p);
+  if(sib.length>1){ H('div',{className:'p-navlab',textContent:`Blocks on ${b.street}`},p); const nav=H('div',{className:'p-nav'},p);
     sib.forEach(j=>{ const c=H('button',{className:'chip sm',textContent:`${BL[j].block}`},nav); c.setAttribute('aria-pressed',j===i); c.title=name(BL[j]); c.onclick=()=>{ select(j,true); cardTop(); }; });
     // center the current block's chip, and fade whichever edge has more chips beyond it
     const on=nav.querySelector('[aria-pressed="true"]');
@@ -816,11 +836,13 @@ function select(i, focus){
       H('div',{className:'meta',textContent:`$${t[2]} · usually ${t[5]>=.85?'weekdays':'busiest '+DAYS[t[3]]} ${usual(t[4])}`},a);
       const r=H('div',{},kg); H('div',{className:'n',textContent:t[1]},r); const bar=H('div',{className:'bar'},r); bar.style.width=Math.max(4,100*t[1]/kmax)+'%'; }); });
   drawSel(); if(focus) focusBlock(b);
-  try{ history.replaceState(null,'','#'+b.id); }catch(e){}
+  // the example block stays out of the link, so a reload still shows it as the example
+  if(exampleIdx<0) try{ history.replaceState(null,'','#'+b.id); }catch(e){}
 }
 sizeMap(); drawColor();
-let start=BL.findIndex(b=>'#'+b.id===location.hash);
-if(start<0){ const both=BL.map((b,i)=>[b,i]).filter(([b])=>b.meter&&b.sweep.some(s=>s.n>=20)).sort((a,b)=>b[0].meter.n-a[0].meter.n); start=both.length?both[0][1]:0; }
+let start=BL.findIndex(b=>'#'+b.id===location.hash), exampleIdx=-1;
+// no block in the link: open on a busy block and say it's an example
+if(start<0){ const both=BL.map((b,i)=>[b,i]).filter(([b])=>b.meter&&b.sweep.some(s=>s.n>=20)).sort((a,b)=>b[0].meter.n-a[0].meter.n); start=both.length?both[0][1]:0; exampleIdx=start; }
 select(start,true);
 
 /* ============ verdict ============ */
@@ -829,9 +851,9 @@ select(start,true);
   const hour=b=>{ let s=0; for(let i=0;i<23;i++) s+=stayP(b.meter,3,i,2,b.meter.c); return s/23; };
   const typ=median(mb.map(hour));
   const v=BL.find(b=>b.block===3600&&b.street==='Vermont Ave');
-  let txt=`On a typical metered block near campus, an unpaid hour on a Thursday carries about a ${pct(typ)} chance of a ticket.`;
+  let txt=`On a typical metered block near campus, an unpaid hour on a Thursday has about a ${pct(typ)} chance of a ticket.`;
   if(v&&v.meter){ const all=allDay(v.meter,3,v.meter.c); let pk=0, pv=0; for(let i=0;i<23;i++){ const p=stayP(v.meter,3,i,2,v.meter.c); if(p>pv){pv=p;pk=i;} }
-    txt+=` On Vermont Ave from W 36th St down to about W 37th St (both sides), it's ${pct(pv)} if you arrive at ${fmtT(480+pk*30)}, and ${pct(all)} if you leave the car unpaid all day.`;
+    txt+=` On this stretch of Vermont Ave, it's ${pct(pv)} for an hour starting at ${fmtT(480+pk*30)}.`;
     $('#vMeterN').innerHTML=`${pct(all)}<small>all day on Vermont Ave,<br>W 36th to ~37th St</small>`; }
   $('#vMeter').textContent=txt+` The ticket is $${D.fines.meter}.`;
   const sides=BL.flatMap(b=>b.sweep).filter(s=>s.n>=20), busy=sides.filter(s=>s.tpd>=4);
@@ -853,7 +875,9 @@ $('#sweepIntro').innerHTML=`Since March 2021, each street here has been swept on
     $('#signView').src='https://www.google.com/maps/embed?pb=!4v1758200000000!6m8!1m7!1s0CKMyijHGY5ugvMXMzsdyA!2m2!1d34.0268619!2d-118.2790699!3f202.94!4f1.57!5f4';
     $('#signPair').hidden=false; } }
 // the intro's link down to this example; scrolls without changing the address, which names the block on the card
-$('#exLink').onclick=e=>{ e.preventDefault(); $('#calFig').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); };
+// "More sites" scrolls to the sister-site cards without replacing the block in the link
+$('#moreSites').onclick=e=>{ e.preventDefault(); $('#sibs').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); };
+if($('#exLink')) $('#exLink').onclick=e=>{ e.preventDefault(); $('#calFig').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); };
 function drawCal(){
   const host=$('#cal'); host.innerHTML='';
   const cal=D.cal, months=[]; cal.forEach(c=>{ const m=c[0].slice(0,7); if(!months.includes(m)) months.push(m); });
