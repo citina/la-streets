@@ -152,10 +152,6 @@
     #mastRange{grid-area:1/2}
     nav.mast .hs-row{display:contents}
     nav.mast .hs-row .hs-btn{grid-area:2/1/3/4;justify-self:end;margin:4px 0 0}
-  }
-  /* the smallest phones (320px): tighter letters, so "More sites", the date and "About" still fit on one line */
-  @media (max-width:360px){
-    .mast{letter-spacing:.06em;column-gap:10px}
     .mast .dot{display:none}
     .locbtn{padding:0 10px;gap:6px}
     .findbar{column-gap:8px}
@@ -163,6 +159,8 @@
     .locbtn .short{display:inline}
     .findbar .searchbox{flex:1 1 0;min-width:0}
   }
+  /* the smallest phones (320px): tighter letters, so "More sites", the date and "About" still fit on one line */
+  @media (max-width:360px){ .mast{letter-spacing:.06em;column-gap:10px} }
   .searchbox{position:relative;flex:1 1 260px;max-width:420px}
   .searchbox>svg{position:absolute;left:11px;top:12px;width:16px;height:16px;color:var(--ink-2);pointer-events:none}
   .searchbox input{font:16px "Barlow",system-ui,sans-serif;color:var(--ink);background:var(--surface);border:1px solid var(--edge);
