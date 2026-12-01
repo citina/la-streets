@@ -67,13 +67,21 @@
   .mast .here{color:var(--ink)}
   .mast .more{display:none}
   /* a phone: the site names become one "More sites" link to their cards at the end (this page's name is the title
-     right below), "About" stays top right, and the date gets its own line under them */
+     right below), and the date and "About" share the top line */
   @media (max-width:560px){
     .mast .other,.mast .here{display:none} .mast .more{display:inline}
-    .mast{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+    .mast{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:12px;align-items:start}
     .mast .end{display:contents}
-    .mast .end a{grid-area:1/2}
-    #mastRange{grid-area:2/1}
+    .mast .end a{grid-area:1/3}
+    /* the date sits left of "About" on the top line; "Add to Home Screen" (home.js puts it in a row with the date)
+       gets the line below to itself, on the right */
+    #mastRange{grid-area:1/2}
+    nav.mast .hs-row{display:contents}
+    nav.mast .hs-row .hs-btn{grid-area:2/1/3/4;justify-self:end;margin:4px 0 0}
+  }
+  /* the smallest phones (320px): tighter letters, so "More sites", the date and "About" still fit on one line */
+  @media (max-width:360px){
+    .mast{letter-spacing:.06em;column-gap:10px}
     .mast .dot{display:none}
   }
   /* about these pages, with the sister sites, at the end of the page */
@@ -885,7 +893,8 @@ $('#sweepIntro').innerHTML=`Since March 2021, each street here has been swept on
 // the block's own sign in Street View beside ours; the photo is of this side, so it shows only while the data still has it
 { const b=BL.find(b=>b.id==='600-28TH-ST'), s=b&&b.sweep.find(s=>s.side==='even'&&s.dow===1);
   if(s){ $('#signOurs').innerHTML=`<div class="cmp-sign">${signHTML(s)}<div class="side-txt cmp-next">Next:<b>${upcoming(s,2).map(x=>`<span>${dayLabel(x)}</span>`).join('<i> · </i>')}</b></div></div>`;
-    $('#signView').src='https://www.google.com/maps/embed?pb=!4v1758200000000!6m8!1m7!1s0CKMyijHGY5ugvMXMzsdyA!2m2!1d34.0268619!2d-118.2790699!3f202.94!4f1.57!5f4';
+    // loaded when the Sweeping row opens: loaded at no size, Street View drops the view's heading and zoom
+    $('#signView').dataset.src='https://www.google.com/maps/embed?pb=!4v1758200000000!6m8!1m7!1s0CKMyijHGY5ugvMXMzsdyA!2m2!1d34.0268619!2d-118.2790699!3f202.94!4f1.57!5f4';
     $('#signPair').hidden=false; } }
 // the intro's link down to this example; scrolls without changing the address, which names the block on the card
 // "More sites" scrolls to the sister-site cards without replacing the block in the link
@@ -947,7 +956,7 @@ const mapcol=$('.mapcol');
 function levelCard(){ $('#panel').style.marginTop=stacked()?'':Math.round(wrap.getBoundingClientRect().top-mapcol.getBoundingClientRect().top)+'px'; }
 new ResizeObserver(levelCard).observe(mapcol); addEventListener('resize',levelCard); levelCard();
 // charts are drawn at their real width, so redraw when the width changes (not on height-only changes like a phone's URL bar)
-$('#sweep>details').addEventListener('toggle',e=>{ if(e.target.open){ drawLag(); drawCal(); } });
+$('#sweep>details').addEventListener('toggle',e=>{ if(!e.target.open) return; drawLag(); drawCal(); const f=$('#signView'); if(f&&f.dataset.src&&!f.src) f.src=f.dataset.src; });
 let lastW=innerWidth, rt=0;
 addEventListener('resize',()=>{ if(innerWidth===lastW) return; lastW=innerWidth; clearTimeout(rt);
   rt=setTimeout(()=>{ sizeMap(); if(selected!==null) select(selected,false); drawLag(); drawCal(); },150); });

@@ -12,7 +12,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d0d0d">
 <script src="../home.js" data-app="LA Street Parking" defer></script>
-<!-- Visit counts: GoatCounter, no cookies; the note at the end of the page says so. It comes after home.js, which sets what it records. -->
+<!-- Visit counts: GoatCounter, no cookies. It comes after home.js, which sets what it records. -->
 <script data-goatcounter="https://citina.goatcounter.com/count" defer src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,6 +63,7 @@
   .mast a{color:inherit}
   .mast .site{white-space:nowrap}
   .mast .here{color:var(--ink)}
+  .mast .more{display:none}
   /* about these pages, with the sister sites, at the end of the page */
   .about{margin:12px 0 0;font-size:16px;line-height:1.5;color:var(--ink-2)}
   .about b{color:var(--ink);font-weight:600}
@@ -89,6 +90,29 @@
         font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
   .code b{font-weight:600;color:var(--ink-2);border:1px solid var(--edge);border-radius:3px;padding:1px 6px;letter-spacing:.04em}
   section{margin-top:56px;padding-top:28px;border-top:1px solid var(--rule)}
+  /* "How to use": three short steps under the lede, in a row on wide screens, a list on phones */
+  .howto{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0;font-size:16px;line-height:1.4;color:var(--ink-2)}
+  .howto-lab{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+  .howto ol{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;padding:0;list-style:none;counter-reset:step}
+  .howto li{counter-increment:step;position:relative;padding-left:28px}
+  .howto li::before{content:counter(step);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--plane);
+    font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:12px;font-weight:600;line-height:20px;text-align:center}
+  .howto b{color:var(--ink);font-weight:600}
+  @media (max-width:700px){ .howto{flex-direction:column;gap:8px} .howto ol{flex-direction:column;gap:6px} }
+  /* the sections under the map, the example and the method, are closed rows: the eyebrow and headline, opened with a tap */
+  section.secfold{margin-top:0;padding-top:0}
+  #sweep, #sweep[hidden] + #method{margin-top:56px}
+  section.secfold + section:not(.secfold){margin-top:56px}
+  .secfold>details>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:center;padding:22px 0}
+  .secfold>details>summary::-webkit-details-marker{display:none}
+  .secfold>details>summary>*{grid-column:1}
+  .secfold>details>summary h2{margin:8px 0 0}
+  .secfold>details>summary::after{content:"+";grid-column:2;grid-row:1/span 2;color:var(--ink-2);font-size:28px;line-height:1}
+  .secfold>details[open]>summary::after{content:"−"}
+  .secfold>details[open]>summary{padding-bottom:14px}
+  .secfold>details[open]{padding-bottom:28px}
+  @media (max-width:560px){ .secfold>details>summary h2{font-size:26px} .secfold>details>summary{padding:18px 0} }
+
   svg{display:block;max-width:100%;height:auto;overflow:visible}
   .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--ink-2);margin:10px 0 0;padding:0;list-style:none}
   .legend li{display:inline-flex;align-items:center;gap:6px}
@@ -117,11 +141,21 @@
     main{padding-top:16px}
     h1{margin:14px 0 8px}
     .intro{margin-bottom:20px}
-    /* "About" stays top right while the site names wrap, and the date gets its own line under them */
-    .mast{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+    /* the site names become one "More sites" link to their cards at the end (this page's name is the title right
+       below), and the date and "About" share the top line */
+    .mast .other,.mast .here{display:none} .mast .more{display:inline}
+    .mast{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:12px;align-items:start}
     .mast .end{display:contents}
-    .mast .end a{grid-area:1/2}
-    #mastRange{grid-area:2/1}
+    .mast .end a{grid-area:1/3}
+    /* the date sits left of "About" on the top line; "Add to Home Screen" (home.js puts it in a row with the date)
+       gets the line below to itself, on the right */
+    #mastRange{grid-area:1/2}
+    nav.mast .hs-row{display:contents}
+    nav.mast .hs-row .hs-btn{grid-area:2/1/3/4;justify-self:end;margin:4px 0 0}
+  }
+  /* the smallest phones (320px): tighter letters, so "More sites", the date and "About" still fit on one line */
+  @media (max-width:360px){
+    .mast{letter-spacing:.06em;column-gap:10px}
     .mast .dot{display:none}
     .locbtn{padding:0 10px;gap:6px}
     .findbar{column-gap:8px}
@@ -161,7 +195,7 @@
   .zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:4px}
   .zoom button{width:34px;height:34px;border-radius:8px;border:1px solid var(--edge);background:var(--surface);color:var(--ink);
                font:600 18px/1 "Barlow",sans-serif;cursor:pointer}
-  .zoom button.fit{font-size:11px;font-family:"IBM Plex Mono",monospace}
+  .zoom button.fit{display:grid;place-items:center} .zoom button.fit svg{width:16px;height:16px}
   .zoom button.north svg{width:20px;height:20px;margin:0 auto}   /* its needle turns with the map */
   .maptag{position:absolute;bottom:6px;font-size:12px;padding:1px 6px;border-radius:4px;color:var(--ink-2);
           background:color-mix(in oklab,var(--surface) 88%,transparent)}
@@ -291,10 +325,16 @@
 </style>
 
 <main>
-  <nav class="mast" aria-label="Sister sites"><span><a class="site" href="https://citina.github.io/curb-log/">Curb Log</a> · <a class="site" href="../">USC Street Parking</a> · <span class="site here" aria-current="page">LA Street Parking</span> · <a class="site" href="https://citina.github.io/sf-streets/">SF Streets</a> · <a class="site" href="https://citina.github.io/la-walking/">LA Walking</a></span><span class="end"><span id="mastRange">Updated weekly</span><span class="dot"> · </span><a href="#about">About</a></span></nav>
+  <nav class="mast" aria-label="Sister sites"><span><span class="other"><a class="site" href="https://citina.github.io/curb-log/">Curb Log</a> · <a class="site" href="../">USC Street Parking</a> · </span><span class="site here" aria-current="page">LA Street Parking</span><span class="other"> · <a class="site" href="https://citina.github.io/sf-streets/">SF Streets</a> · <a class="site" href="https://citina.github.io/la-walking/">LA Walking</a></span><span class="more"><a class="site" href="#sibs" id="moreSites">More sites ↓</a></span></span><span class="end"><span id="mastRange">Updated weekly</span><span class="dot"> · </span><a href="#about">About</a></span></nav>
   <div class="intro">
     <h1>LA Street Parking</h1>
-    <p class="lede">Find street-sweeping dates and parking-ticket patterns for any block in the City of LA. Enter an address or select a block on the map. <span id="exAsk" hidden>How reliable is it? <a href="#sweep" id="exLink">See an example</a></span></p>
+    <div class="howto"><span class="howto-lab">How to use</span>
+      <ol>
+        <li>Enter an address, use <b>Near me</b>, or pick a neighborhood on the map</li>
+        <li>Tap a block</li>
+        <li>See its sweep days, next dates, meters and tickets</li>
+      </ol>
+    </div>
   </div>
 
   <div class="explorer">
@@ -310,7 +350,7 @@
       </div>
       <div aria-live="polite"><p class="find-msg" id="findMsg"></p><div class="cands" id="cands"></div></div>
       <div class="mapwrap" id="mapwrap">
-        <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" class="fit" aria-label="Show all of Los Angeles">LA</button><button id="znorth" class="north" aria-label="Turn the map back to north up" title="Turn north back up" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 13.6 10H6.4Z" fill="var(--sign-red)"/><path d="M10 18.5 6.4 10h7.2Z" fill="currentColor" fill-opacity=".4"/></svg></button></div>
+        <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" class="fit" aria-label="Show all of Los Angeles" title="Show all of Los Angeles"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="znorth" class="north" aria-label="Turn the map back to north up" title="Turn north back up" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 13.6 10H6.4Z" fill="var(--sign-red)"/><path d="M10 18.5 6.4 10h7.2Z" fill="currentColor" fill-opacity=".4"/></svg></button></div>
         <span class="maptag hint" id="hint" hidden>Zoom in to see the blocks</span>
         <span class="maptag hint" id="hoodTag" hidden></span>
         <span class="maptag r">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · neighborhoods: LA Times</span>
@@ -320,13 +360,12 @@
     <aside class="panel" id="panel" aria-live="polite"></aside>
   </div>
 
-  <div class="aside">
+  <section id="sweep" class="secfold" hidden><details>
+    <summary><div class="code"><b>Example</b> The busiest sweeping block</div>
+    <h2 id="calTitle">Sweeping tickets come in the swept weeks</h2></summary>
+    <div class="aside">
     <b>Street sweeping signs.</b> LADOT says parking is legal on a street's off weeks, even where the sign shows only the day, and said officers would enforce street sweeping only on days that sweeping happens (<a href="https://ladot.lacity.gov/dotnews/weekly-update-march-4-2021">LADOT, March 2021</a>). The weeks on this page are from <a href="https://www.arcgis.com/home/item.html?id=0e16fa641a0846a3ae29bffb150314dc">StreetsLA's list</a> of posted routes; for the official schedule, look up your street at <a href="https://streets.lacity.gov/services/street-sweeping">streets.lacity.gov</a>.
-  </div>
-
-  <section id="sweep" hidden>
-    <div class="code"><b>Example</b> The busiest sweeping block</div>
-    <h2 id="calTitle">Sweeping tickets come in the swept weeks</h2>
+    </div>
     <figure id="signFig" hidden>
       <div class="cmp">
         <div class="cmp-a"><div class="cmp-k" id="signWhen">On the street</div>
@@ -344,11 +383,11 @@
         <li><span class="sw" style="background:var(--well)"></span>city holiday</li>
       </ul>
     </figure>
-  </section>
+  </details></section>
 
-  <section id="method">
-    <div class="code"><b>Method</b> How this was measured</div>
-    <h2>How this was measured, and what it can't tell you</h2>
+  <section id="method" class="secfold"><details>
+    <summary><div class="code"><b>Method</b> How this was measured</div>
+    <h2>How this was measured, and what it can't tell you</h2></summary>
     <div class="method">
       <details><summary>Data</summary>
         <p id="mData">LADOT parking citations (data.lacity.org, dataset 4f5p-udkv) from the last two years, rebuilt every week.</p></details>
@@ -372,12 +411,12 @@
           <li><a href="https://ladot.lacity.gov/dotnews/weekly-update-march-4-2021">LADOT's weekly update of March 4, 2021</a> on enforcing street sweeping only on the days streets are swept, and <a href="https://larchmontchronicle.com/to-adhere-to-parking-signs-or-not-to-adhere/">Larchmont Chronicle</a> on LADOT's policy for sweeping signs that still show every week; the city's own lookup is at <a href="https://streets.lacity.gov/services/street-sweeping">streets.lacity.gov</a></li>
         </ul></details>
     </div>
-  </section>
+  </details></section>
   <section id="about">
     <div class="code"><b>About</b> These pages</div>
     <p class="about">Made by Citina Liang with Claude Code in less than a week. The page updates itself weekly. All sources are from official public data. <a href="https://www.linkedin.com/in/citina/">LinkedIn</a> · <a href="https://github.com/citina/la-streets">GitHub</a> · <a href="mailto:citina.liang@gmail.com">citina.liang@gmail.com</a></p>
     <p class="about">Every block's sweeping days, by neighborhood: <a href="neighborhoods/">all 113 LA neighborhoods</a>.</p>
-    <div class="sibs">
+    <div class="sibs" id="sibs">
       <a class="sib" href="../"><div class="sib-name">USC Street Parking</div><div class="sib-txt">The streets around USC in more detail: when sweeping tickets land and how often meter officers come by.</div></a>
       <a class="sib" href="https://citina.github.io/curb-log/"><div class="sib-name">Curb Log</div><div class="sib-txt">Available parking right now on Vermont Ave by W 36th St, and how it usually changes on weekdays, from LADOT's parking sensors.</div></a>
       <a class="sib" href="https://citina.github.io/sf-streets/"><div class="sib-name">SF Streets</div><div class="sib-txt">San Francisco block by block: whether you can park there and for how long, and, on foot, what gets reported to police and how often people walking are hit nearby.</div></a>
@@ -387,7 +426,7 @@
   <div class="note end">
     <p><b>Not a guide to parking illegally.</b> Past tickets don't predict the next one, so always read the posted signs.</p>
     <p>This page doesn't suggest parking anywhere, or at any time, the rules don't allow. It shows when and where LADOT has written tickets, so the rules on each block and how they're enforced are easier to understand. An officer can come by at any time, and a quiet hour in the data can still end in a ticket.</p>
-    <p><b>What the page loads.</b> The map images come from OpenStreetMap and the block data from this site, which GitHub hosts, one small area at a time, so both can tell roughly which part of the city you're looking at. “Show blocks near me” only moves the map; the page doesn't send or save your location. To count visits, the page tells GoatCounter which page you opened, the site that linked here (or that you opened it from your Home Screen), your screen size and any tap on “Add to Home Screen” (on Android, also whether you then installed it). GoatCounter also sees your browser and system and, from your IP address, your country (and state, in the US). It uses no cookies, and it doesn't save your IP address with the counts, though it holds it for 8 hours after your visit to tell repeat visits apart.</p>
+    <p><b>What the page loads.</b> The map images come from OpenStreetMap and the block data from this site, which GitHub hosts, one small area at a time, so both can tell roughly which part of the city you're looking at. “Show blocks near me” only moves the map; the page doesn't send or save your location.</p>
   </div>
 </main>
 <div id="tip" hidden></div>
@@ -524,6 +563,7 @@ svg.addEventListener('dblclick',e=>{ const p=toMap(e); zoomAt(0.5,p.x,p.y); });
 $('#zin').onclick=()=>zoomAt(0.6,vb.x+vb.w/2,vb.y+vb.h/2);
 $('#zout').onclick=()=>zoomAt(1/0.6,vb.x+vb.w/2,vb.y+vb.h/2);
 $('#zfit').onclick=fitLA;
+$('#moreSites').onclick=e=>{ e.preventDefault(); $('#sibs').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); };
 north.onclick=()=>{ const from=rot, t0=performance.now(), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const step=t=>{ const k=still?1:Math.min(1,(t-t0)/300); rot=k<1?from*(1-k)*(1-k):0; setVB(); if(k<1) requestAnimationFrame(step); };
   requestAnimationFrame(step); };
@@ -766,7 +806,7 @@ function cardHood(){ const el=$('#cardHood'); if(!el) return; const c=selected&&
 function renderCard(b){
   const p=$('#panel'); p.innerHTML='';
   if(!b){ H('div',{className:'p-title',textContent:'Pick a block'},p);
-    H('p',{className:'p-sub',style:'margin:8px 0 14px',textContent:'Show the blocks near you, search for a street, or pick a neighborhood on the map, then tap a block. Its sweeping day, hours and weeks, its meters, and what else gets ticketed there show up here.'},p); return; }
+    H('p',{className:'p-sub',style:'margin:8px 0 14px',textContent:'Tap a block on the map to see its sweeping days, meters and tickets here.'},p); return; }
   H('div',{className:'p-title',textContent:blockName(b)},p);
   if(b.x.length) H('div',{className:'p-sub',textContent:between(b)},p);
   H('div',{className:'p-sub',id:'cardHood'},p); cardHood();
@@ -974,7 +1014,7 @@ function calText(){
 }
 // squares grow to fill the column (22-44px); on narrow screens they stay 22px and the box scrolls
 function drawCal(){
-  const c=META&&META.cal, host=$('#cal'); if(!c||!c.id||$('#sweep').hidden) return; host.innerHTML='';
+  const c=META&&META.cal, host=$('#cal'); if(!c||!c.id||$('#sweep').hidden||!$('#sweep>details').open) return; host.innerHTML='';
   const rows=c.rows, months=[], pair=[c.on,c.on+2]; rows.forEach(r=>{ const m=r[0].slice(0,7); if(!months.includes(m)) months.push(m); });
   const gap=4, left=64, top=38, cw=Math.max(22,Math.min(44,Math.floor((host.clientWidth-left)/months.length)-gap));
   const Wd=left+months.length*(cw+gap), Hd=top+5*(cw+gap);
@@ -1014,10 +1054,10 @@ fetch('data/index.json').then(r=>{ if(!r.ok) throw new Error(r.status); return r
   $('#mastRange').textContent=m.built?`Updated ${new Date(m.built+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',...(m.built.slice(0,4)!=new Date().getFullYear()?{year:'numeric'}:{})})}`:`Data through ${fmtDate(m.end)} · updated weekly`;
   $('#mData').textContent=`LADOT parking citations (data.lacity.org, dataset 4f5p-udkv): all ${m.total.toLocaleString()} tickets written in the City of Los Angeles in the two years from ${fmtDate(m.start)} to ${fmtDate(m.end)}. ${m.matched.toLocaleString()} of them (${pct(m.matched/m.total)}) have an address that matches a block. The page is rebuilt every week from LADOT's latest data, and the two-year window moves with it.`;
   showBlocks();
-  if(calText()){ $('#sweep').hidden=false; drawCal(); const f=$('#signView'); if(f.dataset.src) f.src=f.dataset.src;
-    // the intro's link down to the example; scrolls without changing the address, which names the block on the card
-    $('#exAsk').hidden=false; $('#exLink').onclick=e=>{ e.preventDefault();
-      $('#sweep').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }; }
+  if(calText()){ $('#sweep').hidden=false;
+    // the example is a closed row: its calendar and Street View load when it opens, at their real size
+    $('#sweep>details').addEventListener('toggle',e=>{ if(!e.target.open) return; drawCal(); const f=$('#signView'); if(f.dataset.src&&!f.src) f.src=f.dataset.src; });
+  }
   const id=decodeURIComponent(location.hash.slice(1));
   // a neighborhood page's link to the map, like #koreatown (block ids start with their hundred)
   if(/^[a-z]/.test(id)){ await hoodsReady; const i=HOODS?HOODS.findIndex(h=>hoodSlug(h.name)===id):-1; if(i>=0) goHood(i); return; }
